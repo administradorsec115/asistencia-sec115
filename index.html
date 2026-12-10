@@ -198,9 +198,9 @@
 
   <script>
     const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMxGdCHI0Z9OaQwqX0Zl39rW91Lzql9YskGKSwc1iG2sDdyoEs_JPJgcXbhojB18e3/exec";
-    const APP_VERSION = "v3.2";
+    const APP_VERSION = "v3.3";
 
-    // Sincronizar automáticamente si quedó una URL vieja en el navegador
+    // Sincronizar automáticamente si quedó una URL anterior en el navegador
     if (localStorage.getItem("sec115_app_version") !== APP_VERSION) {
       localStorage.setItem("sec115_webapp_url", DEFAULT_WEB_APP_URL);
       localStorage.setItem("sec115_app_version", APP_VERSION);
