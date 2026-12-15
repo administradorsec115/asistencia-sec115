@@ -76,7 +76,7 @@
       border-radius: 10px;
       overflow: hidden;
       background: #0f172a;
-      min-height: 240px;
+      min-height: 250px;
     }
 
     .controles-camara {
@@ -137,7 +137,7 @@
       background: #e2e8f0;
       color: #334155;
       line-height: 1.4;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .estado-ok {
@@ -249,10 +249,9 @@
 
     let html5QrCode = null;
     let camaraActiva = false;
-    let bloqueadoEscaneo = false;
     let ultimoCodigoLeido = "";
     let tiempoUltimoCodigo = 0;
-    let facingModeActual = "environment"; // Cámara trasera por defecto
+    let facingModeActual = "environment";
     let totalRegistradosSesion = 0;
 
     function reproducirSonido(tipo) {
@@ -268,19 +267,19 @@
           osc.type = "sine";
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.15);
+          osc.stop(ctx.currentTime + 0.12);
         } else if (tipo === "duplicado") {
           osc.frequency.value = 520;
           osc.type = "triangle";
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.25);
+          osc.stop(ctx.currentTime + 0.22);
         } else {
           osc.frequency.value = 240;
           osc.type = "sawtooth";
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.35);
+          osc.stop(ctx.currentTime + 0.3);
         }
       } catch (e) {}
     }
@@ -310,9 +309,8 @@
 
     async function enviarCodigoAlServidor(codigo) {
       const qrLimpio = String(codigo || "").trim();
-      if (!qrLimpio || bloqueadoEscaneo) return;
+      if (!qrLimpio) return;
 
-      bloqueadoEscaneo = true;
       mostrarEstado(`⏳ Registrando código <b>${qrLimpio}</b>...`, "estado-cargando");
 
       try {
@@ -347,17 +345,14 @@
       } catch (err) {
         reproducirSonido("error");
         mostrarEstado(`❌ Error de conexión con Google Sheets.<br><small>${err.message}</small>`, "estado-error");
-      } finally {
-        setTimeout(() => {
-          bloqueadoEscaneo = false;
-        }, 1200);
       }
     }
 
     function onScanSuccess(decodedText) {
       const ahora = Date.now();
-      if (decodedText === ultimoCodigoLeido && (ahora - tiempoUltimoCodigo) < 3500) {
-        return; // Evita leer el mismo gafete 20 veces seguidas mientras se retira
+      // Solo bloquea el MISMO gafete durante 3 segundos, pero permite pasar al siguiente alumno de inmediato
+      if (decodedText === ultimoCodigoLeido && (ahora - tiempoUltimoCodigo) < 3000) {
+        return;
       }
       ultimoCodigoLeido = decodedText;
       tiempoUltimoCodigo = ahora;
@@ -366,12 +361,35 @@
 
     async function iniciarCamara() {
       if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode("reader");
+        html5QrCode = new Html5Qrcode("reader", {
+          formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+          experimentalFeatures: {
+            useBarCodeDetectorIfSupported: true
+          },
+          verbose: false
+        });
       }
+
+      const configEscaneo = {
+        fps: 25,
+        qrbox: function(viewfinderWidth, viewfinderHeight) {
+          const lado = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
+          return { width: lado, height: lado };
+        },
+        aspectRatio: 1.0,
+        disableFlip: true,
+        videoConstraints: {
+          facingMode: facingModeActual,
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          focusMode: "continuous"
+        }
+      };
+
       try {
         await html5QrCode.start(
           { facingMode: facingModeActual },
-          { fps: 12, qrbox: { width: 220, height: 220 } },
+          configEscaneo,
           onScanSuccess
         );
         camaraActiva = true;
