@@ -10,10 +10,12 @@
       --verde-oscuro: #0a3622;
       --verde-medio: #15803d;
       --verde-claro: #dcfce7;
-      --rojo: #b91c1c;
-      --rojo-claro: #fee2e2;
+      --azul: #1d4ed8;
+      --azul-claro: #dbeafe;
       --ambar: #b45309;
       --ambar-claro: #fef3c7;
+      --rojo: #b91c1c;
+      --rojo-claro: #fee2e2;
       --fondo: #f1f5f9;
       --texto: #1e293b;
     }
@@ -36,15 +38,14 @@
     header {
       background: var(--verde-oscuro);
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     header h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.3px;
     }
 
     header p {
@@ -57,17 +58,55 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    /* Panel de 3 contadores: Escaneados | En cola | Enviados */
+    .metricas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metrica-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border-bottom: 3px solid #cbd5e1;
+    }
+
+    .metrica-card.escaneados { border-bottom-color: var(--azul); }
+    .metrica-card.cola { border-bottom-color: var(--ambar); }
+    .metrica-card.enviados { border-bottom-color: var(--verde-medio); }
+
+    .metrica-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .metrica-card.escaneados .metrica-num { color: var(--azul); }
+    .metrica-card.cola .metrica-num { color: var(--ambar); }
+    .metrica-card.enviados .metrica-num { color: var(--verde-medio); }
+
+    .metrica-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-top: 3px;
     }
 
     .tarjeta {
       background: #ffffff;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
     }
 
@@ -76,7 +115,7 @@
       border-radius: 10px;
       overflow: hidden;
       background: #0f172a;
-      min-height: 250px;
+      min-height: 235px;
     }
 
     .controles-camara {
@@ -88,15 +127,10 @@
     button {
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 10px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    button:active {
-      transform: scale(0.98);
     }
 
     .btn-primario {
@@ -110,6 +144,22 @@
       color: #334155;
     }
 
+    .estado-box {
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .estado-ok { background: var(--verde-claro); color: #14532d; border: 1.5px solid #86efac; }
+    .estado-duplicado { background: var(--ambar-claro); color: #78350f; border: 1.5px solid #fcd34d; }
+    .estado-error { background: var(--rojo-claro); color: #7f1d1d; border: 1.5px solid #fca5a5; }
+    .estado-cola { background: var(--azul-claro); color: #1e3a8a; border: 1.5px solid #93c5fd; }
+
     .entrada-manual {
       display: flex;
       gap: 8px;
@@ -117,65 +167,26 @@
 
     .entrada-manual input {
       flex: 1;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
     }
 
-    .entrada-manual input:focus {
-      border-color: var(--verde-medio);
-    }
-
-    .estado-box {
-      padding: 14px;
-      border-radius: 12px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: #334155;
-      line-height: 1.4;
-      transition: all 0.2s ease;
-    }
-
-    .estado-ok {
-      background: var(--verde-claro);
-      color: #14532d;
-      border: 1.5px solid #86efac;
-    }
-
-    .estado-duplicado {
-      background: var(--ambar-claro);
-      color: #78350f;
-      border: 1.5px solid #fcd34d;
-    }
-
-    .estado-error {
-      background: var(--rojo-claro);
-      color: #7f1d1d;
-      border: 1.5px solid #fca5a5;
-    }
-
-    .estado-cargando {
-      background: #dbeafe;
-      color: #1e3a8a;
-      border: 1.5px solid #93c5fd;
-    }
-
     .historial-titulo {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #475569;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
     .lista-historial {
       list-style: none;
-      max-height: 210px;
+      max-height: 200px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -186,7 +197,7 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-size: 12.5px;
       display: flex;
       justify-content: space-between;
@@ -197,10 +208,11 @@
     .badge-grp {
       background: var(--verde-oscuro);
       color: #fff;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
       font-size: 11px;
       font-weight: 700;
+      margin-right: 4px;
     }
   </style>
 </head>
@@ -212,7 +224,23 @@
   </header>
 
   <div class="contenedor">
-    <!-- Escáner con cámara -->
+    <!-- Contadores en tiempo real -->
+    <div class="metricas-grid">
+      <div class="metrica-card escaneados">
+        <div class="metrica-num" id="numEscaneados">0</div>
+        <div class="metrica-lbl">Escaneados</div>
+      </div>
+      <div class="metrica-card cola">
+        <div class="metrica-num" id="numCola">0</div>
+        <div class="metrica-lbl">En cola</div>
+      </div>
+      <div class="metrica-card enviados">
+        <div class="metrica-num" id="numEnviados">0</div>
+        <div class="metrica-lbl">Enviados</div>
+      </div>
+    </div>
+
+    <!-- Cámara -->
     <div class="tarjeta">
       <div id="reader"></div>
       <div class="controles-camara">
@@ -221,12 +249,12 @@
       </div>
     </div>
 
-    <!-- Estado del último escaneo -->
+    <!-- Aviso de estado -->
     <div id="estadoBox" class="estado-box">
       Listo para escanear gafete QR
     </div>
 
-    <!-- Captura manual por teclado o lector USB -->
+    <!-- Entrada manual / Lector USB -->
     <div class="tarjeta">
       <form class="entrada-manual" onsubmit="enviarManual(event)">
         <input type="text" id="inputManual" placeholder="O escribe / escanea ID QR aquí..." autocomplete="off">
@@ -234,11 +262,11 @@
       </form>
     </div>
 
-    <!-- Últimos registros del dispositivo -->
+    <!-- Bitácora del dispositivo -->
     <div class="tarjeta">
       <div class="historial-titulo">
-        <span>Últimos registros en este dispositivo</span>
-        <span id="contadorSesion">0</span>
+        <span>Historial de escaneos en este dispositivo</span>
+        <button type="button" class="btn-secundario" style="padding:4px 8px; font-size:11px;" onclick="limpiarHistorial()">Limpiar</button>
       </div>
       <ul id="listaHistorial" class="lista-historial"></ul>
     </div>
@@ -249,10 +277,22 @@
 
     let html5QrCode = null;
     let camaraActiva = false;
-    let ultimoCodigoLeido = "";
-    let tiempoUltimoCodigo = 0;
     let facingModeActual = "environment";
-    let totalRegistradosSesion = 0;
+
+    // Cola instantánea en segundo plano
+    const colaEnvios = [];
+    let procesandoCola = false;
+    let totalEscaneados = 0;
+    let totalEnviados = 0;
+
+    // Control anti-rebote por alumno (evita leer el mismo QR varias veces seguidas)
+    const recientes = {};
+
+    function actualizarContadores() {
+      document.getElementById("numEscaneados").textContent = totalEscaneados;
+      document.getElementById("numCola").textContent = colaEnvios.length + (procesandoCola ? 1 : 0);
+      document.getElementById("numEnviados").textContent = totalEnviados;
+    }
 
     function reproducirSonido(tipo) {
       try {
@@ -262,20 +302,20 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
 
-        if (tipo === "ok") {
-          osc.frequency.value = 880;
+        if (tipo === "scan") {
+          osc.frequency.value = 950;
           osc.type = "sine";
-          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.12);
+          osc.stop(ctx.currentTime + 0.08);
         } else if (tipo === "duplicado") {
-          osc.frequency.value = 520;
+          osc.frequency.value = 500;
           osc.type = "triangle";
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.22);
+          osc.stop(ctx.currentTime + 0.2);
         } else {
-          osc.frequency.value = 240;
+          osc.frequency.value = 230;
           osc.type = "sawtooth";
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           osc.start();
@@ -290,93 +330,119 @@
       box.innerHTML = texto;
     }
 
-    function agregarHistorial(nombre, grupo, hora, ok) {
+    function crearItemHistorial(idItem, qr) {
       const lista = document.getElementById("listaHistorial");
       const li = document.createElement("li");
       li.className = "item-historial";
+      li.id = idItem;
+      li.innerHTML = `
+        <div>
+          <span class="badge-grp">...</span>
+          <strong>ID: ${qr}</strong>
+        </div>
+        <span style="color:#b45309; font-weight:700;">⏳ En cola</span>
+      `;
+      lista.prepend(li);
+      if (lista.children.length > 35) {
+        lista.removeChild(lista.lastChild);
+      }
+    }
+
+    function actualizarItemHistorial(idItem, grupo, nombre, estadoTxt, color) {
+      const li = document.getElementById(idItem);
+      if (!li) return;
       li.innerHTML = `
         <div>
           <span class="badge-grp">${grupo || "-"}</span>
           <strong>${nombre}</strong>
         </div>
-        <span style="color:${ok ? '#15803d' : '#b45309'}; font-weight:700; white-space:nowrap;">${hora}</span>
+        <span style="color:${color}; font-weight:700; white-space:nowrap;">${estadoTxt}</span>
       `;
-      lista.prepend(li);
-      if (lista.children.length > 25) {
-        lista.removeChild(lista.lastChild);
-      }
     }
 
-    async function enviarCodigoAlServidor(codigo) {
+    function encolarCodigo(codigo) {
       const qrLimpio = String(codigo || "").trim();
       if (!qrLimpio) return;
 
-      mostrarEstado(`⏳ Registrando código <b>${qrLimpio}</b>...`, "estado-cargando");
-
-      try {
-        const urlConParam = `${WEB_APP_URL}?qr=${encodeURIComponent(qrLimpio)}`;
-        const respuesta = await fetch(urlConParam, {
-          method: "GET",
-          redirect: "follow"
-        });
-
-        const data = await respuesta.json();
-
-        if (data.ok) {
-          reproducirSonido("ok");
-          totalRegistradosSesion++;
-          document.getElementById("contadorSesion").textContent = totalRegistradosSesion;
-          mostrarEstado(
-            `✅ <b>ASISTENCIA REGISTRADA</b><br>${data.nombre} (${data.grupo})<br><small>Hora: ${data.hora} · Fecha: ${data.fecha}</small>`,
-            "estado-ok"
-          );
-          agregarHistorial(data.nombre, data.grupo, data.hora, true);
-        } else if (data.duplicado) {
-          reproducirSonido("duplicado");
-          mostrarEstado(
-            `⚠️ <b>YA REGISTRADO HOY</b><br>${data.nombre || qrLimpio} (${data.grupo || "-"})<br><small>Entrada previa: ${data.hora}</small>`,
-            "estado-duplicado"
-          );
-          agregarHistorial(data.nombre || qrLimpio, data.grupo || "-", `Dup (${data.hora})`, false);
-        } else {
-          reproducirSonido("error");
-          mostrarEstado(`❌ ${data.mensaje || "No se pudo registrar el código."}`, "estado-error");
-        }
-      } catch (err) {
-        reproducirSonido("error");
-        mostrarEstado(`❌ Error de conexión con Google Sheets.<br><small>${err.message}</small>`, "estado-error");
+      const ahora = Date.now();
+      if (recientes[qrLimpio] && (ahora - recientes[qrLimpio]) < 4000) {
+        return; // Ignora lecturas repetidas del mismo gafete durante 4s sin frenar otros gafetes
       }
+      recientes[qrLimpio] = ahora;
+
+      reproducirSonido("scan");
+      totalEscaneados++;
+      const idItem = "item_" + ahora + "_" + Math.floor(Math.random() * 1000);
+
+      colaEnvios.push({ qr: qrLimpio, idItem: idItem });
+      crearItemHistorial(idItem, qrLimpio);
+      actualizarContadores();
+      mostrarEstado(`⚡ Código <b>${qrLimpio}</b> capturado y puesto en cola`, "estado-cola");
+
+      procesarSiguienteEnCola();
     }
 
-    function onScanSuccess(decodedText) {
-      const ahora = Date.now();
-      // Solo bloquea el MISMO gafete durante 3 segundos, pero permite pasar al siguiente alumno de inmediato
-      if (decodedText === ultimoCodigoLeido && (ahora - tiempoUltimoCodigo) < 3000) {
-        return;
+    async function procesarSiguienteEnCola() {
+      if (procesandoCola || colaEnvios.length === 0) return;
+
+      procesandoCola = true;
+      actualizarContadores();
+      const tarea = colaEnvios.shift();
+
+      try {
+        const url = `${WEB_APP_URL}?qr=${encodeURIComponent(tarea.qr)}`;
+        const resp = await fetch(url, { method: "GET", redirect: "follow" });
+        const data = await resp.json();
+
+        if (data.ok) {
+          totalEnviados++;
+          mostrarEstado(
+            `✅ <b>ENVIADO:</b> ${data.nombre} (${data.grupo}) — <small>${data.hora}</small>`,
+            "estado-ok"
+          );
+          actualizarItemHistorial(tarea.idItem, data.grupo, data.nombre, `✅ ${data.hora}`, "#15803d");
+        } else if (data.duplicado) {
+          reproducirSonido("duplicado");
+          totalEnviados++;
+          mostrarEstado(
+            `⚠️ <b>YA REGISTRADO:</b> ${data.nombre || tarea.qr} (${data.hora})`,
+            "estado-duplicado"
+          );
+          actualizarItemHistorial(tarea.idItem, data.grupo, data.nombre || tarea.qr, `⚠️ Dup ${data.hora}`, "#b45309");
+        } else {
+          reproducirSonido("error");
+          mostrarEstado(`❌ ${data.mensaje || "Error en código " + tarea.qr}`, "estado-error");
+          actualizarItemHistorial(tarea.idItem, "ERR", tarea.qr, "❌ No existe", "#b91c1c");
+        }
+      } catch (err) {
+        // Si falla la red momentáneamente, lo devuelve al inicio de la cola para reintentar
+        colaEnvios.unshift(tarea);
+        mostrarEstado(`⚠️ Sin internet, reintentando envío en cola...`, "estado-duplicado");
+        await new Promise(r => setTimeout(r, 2000));
+      } finally {
+        procesandoCola = false;
+        actualizarContadores();
+        if (colaEnvios.length > 0) {
+          procesarSiguienteEnCola();
+        }
       }
-      ultimoCodigoLeido = decodedText;
-      tiempoUltimoCodigo = ahora;
-      enviarCodigoAlServidor(decodedText);
     }
 
     async function iniciarCamara() {
       if (!html5QrCode) {
         html5QrCode = new Html5Qrcode("reader", {
           formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
-          experimentalFeatures: {
-            useBarCodeDetectorIfSupported: true
-          },
+          experimentalFeatures: { useBarCodeDetectorIfSupported: true },
           verbose: false
         });
       }
 
-      const configEscaneo = {
+      const config = {
         fps: 25,
-        qrbox: function(viewfinderWidth, viewfinderHeight) {
-          const lado = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
+        qrbox: function(w, h) {
+          const lado = Math.floor(Math.min(w, h) * 0.72);
           return { width: lado, height: lado };
         },
-        aspectRatio: 1.0,
         disableFlip: true,
         videoConstraints: {
           facingMode: facingModeActual,
@@ -387,16 +453,12 @@
       };
 
       try {
-        await html5QrCode.start(
-          { facingMode: facingModeActual },
-          configEscaneo,
-          onScanSuccess
-        );
+        await html5QrCode.start({ facingMode: facingModeActual }, config, (txt) => encolarCodigo(txt));
         camaraActiva = true;
         document.getElementById("btnToggleCam").textContent = "⏹️ Detener Cámara";
         document.getElementById("btnCambiarCam").style.display = "inline-block";
       } catch (err) {
-        mostrarEstado("⚠️ No se pudo abrir la cámara automáticamente. Usa el botón <b>Iniciar Cámara</b> o el campo manual.", "estado-duplicado");
+        mostrarEstado("⚠️ Presiona <b>Iniciar Cámara</b> para dar permiso o usa el campo manual.", "estado-duplicado");
       }
     }
 
@@ -410,11 +472,8 @@
     }
 
     async function alternarCamara() {
-      if (camaraActiva) {
-        await detenerCamara();
-      } else {
-        await iniciarCamara();
-      }
+      if (camaraActiva) await detenerCamara();
+      else await iniciarCamara();
     }
 
     async function cambiarCamara() {
@@ -431,12 +490,17 @@
       const val = input.value.trim();
       if (!val) return;
       input.value = "";
-      enviarCodigoAlServidor(val);
+      encolarCodigo(val);
     }
 
-    window.addEventListener("load", () => {
-      iniciarCamara();
-    });
+    function limpiarHistorial() {
+      document.getElementById("listaHistorial").innerHTML = "";
+      totalEscaneados = 0;
+      totalEnviados = 0;
+      actualizarContadores();
+    }
+
+    window.addEventListener("load", () => iniciarCamara());
   </script>
 </body>
 </html>
